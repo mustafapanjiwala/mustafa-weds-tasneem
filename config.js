@@ -41,7 +41,7 @@ window.INVITE = {
       ar: { name: "مجلس الدريس", venue: "موائد المحلة السيفية", address: "أجين", hijri: "3 شعبان الكريم 1448 هـ", note: "" } },
     { name: "Sharbat & Procession", date: "2027-01-10", hijri: "3rd Shaban al Kareem 1448 H.", time: "20:00", endTime: "", venue: "Ibrahimi Mohalla Mawaid", address: "Ujjain",            mapUrl: "https://maps.app.goo.gl/CpCEwVLHZ2MqPQQX8", note: "" ,
       ar: { name: "الشربت والموكب", venue: "موائد المحلة الإبراهيمية", address: "أجين", hijri: "3 شعبان الكريم 1448 هـ", note: "" } },
-    { name: "Walima (Lunch)",       date: "2027-01-11", hijri: "4th Shaban ul Kareem 1448 H.", time: "13:30", endTime: "", venue: "Saifee Mohalla Mawaid",   address: "Ujjain",            mapUrl: "https://maps.app.goo.gl/SQ5HisLJy928eFyWA", note: "Insha'Allah" ,
+    { name: "Walima (Lunch)",       date: "2027-01-11", hijri: "4th Shaban ul Kareem 1448 H.", time: "13:30", endTime: "", venue: "Saifee Mohalla Mawaid",   address: "Ujjain",            mapUrl: "https://maps.app.goo.gl/SQ5HisLJy928eFyWA", note: "Insha'Allah", featured: true,
       ar: { name: "الوليمة (غداء)", venue: "موائد المحلة السيفية", address: "أجين", hijri: "4 شعبان الكريم 1448 هـ", note: "إن شاء الله" } },
   ],
 

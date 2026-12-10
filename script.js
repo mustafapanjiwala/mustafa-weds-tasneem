@@ -13,14 +13,14 @@
   var T = {
     en: { weddingOf: "The Wedding Of", open: "Open Invitation", scroll: "scroll to unfold", weds: "Weds", amp: "&",
       counting: "Counting down", toWalima: "to the Walima", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
-      celebrations: "The Celebrations", joinUs: "Join us for every occasion", map: "View on map", cal: "Add to calendar",
+      celebrations: "The Celebrations", celebration: "The Celebration", joinUs: "Join us for every occasion", joinOne: "Join us for the celebration", mainFn: "Main Celebration", map: "View on map", cal: "Add to calendar",
       rsvp: "RSVP", willYou: "Will you join us?", confirm: "Confirm on WhatsApp", awaiting: "Awaiting your presence",
       onwards: "onwards", am: "AM", pm: "PM", kindly: "Kindly let {who} know you are coming.",
       months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
       days7: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"] },
     ar: { weddingOf: "حفل زفاف", open: "افتح الدعوة", scroll: "مرّر للأسفل", weds: "و", amp: "و",
       counting: "العدّ التنازلي", toWalima: "إلى الوليمة", days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ",
-      celebrations: "المناسبات", joinUs: "شاركونا كلّ مناسبة", map: "عرض على الخريطة", cal: "أضف إلى التقويم",
+      celebrations: "المناسبات", celebration: "المناسبة", joinUs: "شاركونا كلّ مناسبة", joinOne: "شاركونا هذه المناسبة", mainFn: "المناسبة الرئيسية", map: "عرض على الخريطة", cal: "أضف إلى التقويم",
       rsvp: "تأكيد الحضور", willYou: "هل ستشاركوننا؟", confirm: "التأكيد عبر واتساب", awaiting: "في انتظار تشريفكم",
       onwards: "فصاعداً", am: "ص", pm: "م", kindly: "نرجو إبلاغ {who} بحضوركم.",
       months: ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
@@ -36,7 +36,13 @@
   function L(obj, key) { var a = lang === "ar" && obj.ar && obj.ar[key]; return a || obj[key]; }
   function P(who, key) { var a = lang === "ar" && C.ar && C.ar[who] && C.ar[who][key]; return a || C[who][key]; }
 
-  var fns = C.functions.slice().sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+  var onlyAttr = document.documentElement.getAttribute("data-only");
+  var onlyList = onlyAttr ? onlyAttr.split(",").map(function (s) { return s.trim(); }).filter(Boolean) : [];
+  var fns = C.functions.slice();
+  if (onlyList.length) {
+    fns = fns.filter(function (f) { return onlyList.indexOf(f.name) !== -1; });
+  }
+  fns.sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
   var dates = fns.map(function (f) { return f.date; }).filter(function (d, i, a) { return a.indexOf(d) === i; });
   function set(sel, text) { all(sel).forEach(function (el) { el.textContent = text || ""; el.hidden = !text; }); }
 
@@ -46,7 +52,12 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     all("[data-lang]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === lang); });
-    all("[data-t]").forEach(function (el) { el.textContent = t[el.getAttribute("data-t")]; });
+    all("[data-t]").forEach(function (el) {
+      var k = el.getAttribute("data-t");
+      if (fns.length === 1 && k === "celebrations") k = "celebration";
+      if (fns.length === 1 && k === "joinUs") k = "joinOne";
+      el.textContent = t[k];
+    });
 
     set("[data-groom]", P("groom", "name"));
     set("[data-bride]", P("bride", "name"));
@@ -66,8 +77,11 @@
 
     $("#days").innerHTML = dates.map(function (d, di) {
       var dayFns = fns.filter(function (f) { return f.date === d; });
+      var hasFeatured = dayFns.some(function (f) { return !!f.featured; });
       var items = dayFns.map(function (f) {
-        return '<div class="fn"><h4>' + esc(L(f, "name")) + '</h4>' +
+        return '<div class="fn' + (f.featured ? ' featured' : '') + '">' +
+          (f.featured ? '<span class="fn-badge">' + esc(t.mainFn) + '</span>' : '') +
+          '<h4>' + esc(L(f, "name")) + '</h4>' +
           (L(f, "note") ? '<p class="note">' + esc(L(f, "note")) + '</p>' : '') +
           '<p class="time">' + time12(f.time) + (f.endTime ? '' : ' ' + t.onwards) + '</p>' +
           '<p class="venue">' + esc(L(f, "venue")) + '</p>' +
@@ -75,7 +89,7 @@
           '<div class="actions"><a class="btn" target="_blank" rel="noopener" href="' + esc(mapLink(f)) + '">' + t.map + '</a>' +
           '<button class="btn" type="button" data-cal="' + fns.indexOf(f) + '">' + t.cal + '</button></div></div>';
       }).join("");
-      return '<article class="day reveal in"><svg class="flora ' + (di % 2 ? 'l flip' : 'r') + '" aria-hidden="true"><use href="#lily"/></svg>' +
+      return '<article class="day reveal in' + (hasFeatured ? ' has-featured' : '') + '"><svg class="flora ' + (di % 2 ? 'l flip' : 'r') + '" aria-hidden="true"><use href="#lily"/></svg>' +
         '<div class="day-head">' + longDate(d, lang === "ar" ? "، " : ", ") + '</div>' +
         '<p class="hijri">' + esc(L(dayFns[0], "hijri") || "") + '</p>' + items + '</article>';
     }).join("");
