@@ -97,8 +97,9 @@
     if (C.rsvp && C.rsvp.whatsapp) {
       var who = (lang === "ar" && C.ar && C.ar.rsvpContact) || C.rsvp.contactName || "us";
       $("[data-rsvp-text]").textContent = t.kindly.replace("{who}", who);
+      var rsvpMsg = document.documentElement.getAttribute("data-rsvp-message") || C.rsvp.message;
       $("#rsvpBtn").href = "https://wa.me/" + C.rsvp.whatsapp.replace(/\D/g, "") + "?text=" +
-        encodeURIComponent(C.rsvp.message.replace("{groom}", C.groom.name).replace("{bride}", C.bride.name));
+        encodeURIComponent(rsvpMsg.replace("{groom}", C.groom.name).replace("{bride}", C.bride.name));
       $("#rsvp").hidden = false;
     }
     rise();
