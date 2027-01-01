@@ -12,14 +12,14 @@
   /* ---------- fixed interface text in both languages ---------- */
   var T = {
     en: { weddingOf: "The Wedding Of", open: "Open Invitation", scroll: "scroll to unfold", weds: "Weds", amp: "&",
-      counting: "Counting down", toWalima: "to the Walima", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
+      counting: "Counting down", toWalima: "to the Walima", toReception: "to the Reception", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
       celebrations: "The Celebrations", celebration: "The Celebration", joinUs: "Join us for every occasion", joinOne: "Join us for the celebration", mainFn: "Main Celebration", map: "View on map", cal: "Add to calendar",
       rsvp: "RSVP", willYou: "Will you join us?", confirm: "Confirm on WhatsApp", awaiting: "Awaiting your presence",
       onwards: "onwards", am: "AM", pm: "PM", kindly: "Kindly let {who} know you are coming.",
       months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
       days7: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"] },
     ar: { weddingOf: "حفل زفاف", open: "افتح الدعوة", scroll: "مرّر للأسفل", weds: "و", amp: "و",
-      counting: "العدّ التنازلي", toWalima: "إلى الوليمة", days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ",
+      counting: "العدّ التنازلي", toWalima: "إلى الوليمة", toReception: "إلى حفل الاستقبال", days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ",
       celebrations: "المناسبات", celebration: "المناسبة", joinUs: "شاركونا كلّ مناسبة", joinOne: "شاركونا هذه المناسبة", mainFn: "المناسبة الرئيسية", map: "عرض على الخريطة", cal: "أضف إلى التقويم",
       rsvp: "تأكيد الحضور", willYou: "هل ستشاركوننا؟", confirm: "التأكيد عبر واتساب", awaiting: "في انتظار تشريفكم",
       onwards: "فصاعداً", am: "ص", pm: "م", kindly: "نرجو إبلاغ {who} بحضوركم.",
@@ -56,6 +56,7 @@
       var k = el.getAttribute("data-t");
       if (fns.length === 1 && k === "celebrations") k = "celebration";
       if (fns.length === 1 && k === "joinUs") k = "joinOne";
+      if (fns.length === 1 && fns[0].name === "Reception" && k === "toWalima") k = "toReception";
       el.textContent = t[k];
     });
 
