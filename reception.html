@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-only="Reception" data-rsvp-message="Assalamu Alaikum! We will be happy to attend the Reception of {groom} &amp; {bride}. Number of guests: ">
+<html lang="en" data-only="Reception" data-rsvp-message="Hello! We will be happy to attend the Wedding Reception of {groom} &amp; {bride}. Number of guests: ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -50,7 +50,7 @@
   <button id="musicBtn" class="music" type="button" aria-label="Music on/off" aria-pressed="false" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M3 3l18 18"/></svg>
   </button>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">ع</button></div>
+
 </div>
 <audio id="bgm" loop preload="none"></audio>
 
@@ -85,7 +85,8 @@
   <section class="hero">
     <div class="arch" id="riseCard">
       <div class="monogram small" data-monogram></div>
-      <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <svg class="sprig-div" aria-hidden="true"><use href="#sprig"/></svg>
+      <p class="eyebrow">Wedding Reception</p>
       <p class="blessing" data-blessing></p>
       <div class="divider"><span></span><i>&#10022;</i><span></span></div>
       <p class="hosts" data-host></p>
@@ -140,7 +141,7 @@
   </footer>
 </main>
 
-<script src="config.js?v=3"></script>
+<script src="config-reception.js?v=1"></script>
 <script src="script.js?v=4"></script>
 </body>
 </html>
